@@ -1,0 +1,9 @@
+---
+import { url, formatarData } from '../utils';
+const { post } = Astro.props;
+---
+<article class="cartao">
+  <span class="meta">{post.data.categoria} · <time datetime={post.data.data.toISOString()}>{formatarData(post.data.data)}</time></span>
+  <h3><a href={url(`posts/${post.id}/`)}>{post.data.titulo}</a></h3>
+  <p>{post.data.resumo}</p>
+</article>

@@ -1,0 +1,13 @@
+---
+interface Props { size?: number; color?: string; accent?: string; }
+const { size = 40, color = 'currentColor', accent = '#FFB547' } = Astro.props;
+---
+<svg width={size} height={size} viewBox="0 0 64 64" role="img" aria-label="Símbolo Linha Neutra">
+  <g fill="none" stroke={color} stroke-width="3.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="1.5">
+    <path d="M8 8 V56 H42" />
+    <path d="M18 8 H56 V24" />
+    <path d="M56 40 V56" />
+    <path d="M20 46 V18 L40 46 V18" />
+  </g>
+  <path d="M48 32 H62" stroke={accent} stroke-width="3.5" stroke-linecap="square" />
+</svg>

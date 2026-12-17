@@ -1,0 +1,53 @@
+---
+import Logo from '../components/Logo.astro';
+import { url } from '../utils';
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+
+interface Props { titulo?: string; descricao?: string; }
+const { titulo, descricao = 'Projetos e inovação em estruturas: estudos, artigos e trabalhos de engenharia estrutural.' } = Astro.props;
+const tituloPagina = titulo ? `${titulo} · Linha Neutra` : 'Linha Neutra · Projetos e inovação em estruturas';
+const caminho = Astro.url.pathname;
+const ativo = (p: string) => (caminho === url(p) || (p !== '' && caminho.startsWith(url(p)))) ? 'page' : undefined;
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{tituloPagina}</title>
+  <meta name="description" content={descricao} />
+  <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+  <link rel="alternate" type="application/rss+xml" title="Linha Neutra" href={url('rss.xml')} />
+  <meta property="og:title" content={tituloPagina} />
+  <meta property="og:description" content={descricao} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo prancha">
+    <div class="container topo-linha">
+      <a class="marca" href={url('')}>
+        <Logo size={40} color="#F2F6FB" />
+        <span>Linha Neutra</span>
+      </a>
+      <nav aria-label="Principal">
+        <a href={url('')} aria-current={caminho === url('') || caminho === url('') + '/' ? 'page' : undefined}>Início</a>
+        <a href={url('publicacoes/')} aria-current={ativo('publicacoes/') ?? ativo('posts/')}>Publicações</a>
+        <a href={url('sobre/')} aria-current={ativo('sobre/')}>Sobre</a>
+      </nav>
+    </div>
+  </header>
+  <main id="conteudo">
+    <slot />
+  </main>
+  <footer class="rodape">
+    <div class="container rodape-linha">
+      <span>© {new Date().getFullYear()} Linha Neutra · Projetos e inovação em estruturas</span>
+      <a href={url('rss.xml')}>RSS</a>
+    </div>
+  </footer>
+</body>
+</html>

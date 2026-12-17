@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { render } from 'astro:content';
+import { publicacoes } from '../../posts';
+import { url, formatarData } from '../../utils';
+
+export async function getStaticPaths() {
+  const posts = await publicacoes();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<Base titulo={post.data.titulo} descricao={post.data.resumo}>
+  <header class="prancha post-topo">
+    <div class="leitura">
+      <span class="post-meta">{post.data.categoria} · <time datetime={post.data.data.toISOString()}>{formatarData(post.data.data)}</time></span>
+      <h1>{post.data.titulo}</h1>
+      <p class="resumo">{post.data.resumo}</p>
+    </div>
+  </header>
+  <article class="leitura conteudo">
+    <Content />
+    <p class="voltar"><a href={url('publicacoes/')}>← Todas as publicações</a></p>
+  </article>
+</Base>
